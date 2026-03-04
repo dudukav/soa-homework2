@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: marketplace-postgres
+    restart: always
+    environment:
+      POSTGRES_DB: marketplace
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+  flyway:
+    image: flyway/flyway:9
+    depends_on:
+      - postgres
+    command: -url=jdbc:postgresql://postgres:5432/marketplace -user=postgres -password=postgres migrate
+    volumes:
+      - ./migrations:/flyway/sql
+
+volumes:
+  pg_data:
