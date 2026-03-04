@@ -1,5 +1,3 @@
-
-/server/*
-
-!/server/internal/
-!/server/internal/**
+server/*
+!server/internal/
+!server/internal/**
