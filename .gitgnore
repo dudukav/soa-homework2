@@ -1,5 +1,5 @@
-/server/go/*
-/server/api/*
-/server/.openapi-generator/*
-/server/.openapi-generator-ignore
-/server/Dockerfile
+
+/server/*
+
+!/server/internal/
+!/server/internal/**
